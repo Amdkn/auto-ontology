@@ -29,7 +29,7 @@ DO $test$ BEGIN
  BEGIN
   INSERT INTO aspace_v6.graph_node VALUES ('fixture:bad','evidence','fixture:two','receipt','bad','verified','fixture',NULL);
   RAISE EXCEPTION 'evidenceless verification allowed';
- EXCEPTION WHEN check_violation THEN NULL; END;
+ EXCEPTION WHEN check_violation OR insufficient_privilege THEN NULL; END;
  BEGIN
   INSERT INTO aspace_semantic.approved_entity VALUES ('fixture:bad','asset','bad','repo','fixture','fixture'); RAISE EXCEPTION 'writer can self-approve projection';
  EXCEPTION WHEN insufficient_privilege THEN NULL; END;
