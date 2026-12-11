@@ -34,6 +34,16 @@ DO $test$ BEGIN
   INSERT INTO aspace_semantic.approved_entity VALUES ('fixture:bad','asset','bad','repo','fixture','fixture'); RAISE EXCEPTION 'writer can self-approve projection';
  EXCEPTION WHEN insufficient_privilege THEN NULL; END;
 END $test$;
+DO $self_certification$ BEGIN
+ BEGIN
+  INSERT INTO aspace_v6.graph_node VALUES ('fixture:self','evidence','fixture:two','receipt','self','verified','fixture','fake-reference');
+  RAISE EXCEPTION 'collector can self-certify';
+ EXCEPTION WHEN insufficient_privilege THEN NULL; END;
+ BEGIN
+  INSERT INTO aspace_v6.coverage VALUES ('fixture:coverage','fixture','complete','none','fake-reference',now());
+  RAISE EXCEPTION 'collector can self-certify coverage';
+ EXCEPTION WHEN insufficient_privilege THEN NULL; END;
+END $self_certification$;
 RESET ROLE;
 ROLLBACK;
 SELECT 'STAP-001 SQL boundary probes passed' AS result;
