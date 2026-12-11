@@ -77,4 +77,7 @@ DO $revoke$ DECLARE r text; BEGIN
   END IF;
  END LOOP;
 END $revoke$;
+-- A collector cannot certify its own observations or coverage.
+ALTER POLICY writer_insert ON aspace_v6.graph_node WITH CHECK (status IN ('observed','proposed','disputed') AND evidence_ref IS NULL);
+ALTER POLICY writer_insert ON aspace_v6.coverage WITH CHECK (status <> 'complete');
 COMMIT;
